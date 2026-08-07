@@ -1,8 +1,25 @@
 # Bluetooth
-bluetooth.device.default_name=Xiaomi 14 Ultra
+bluetooth.device.default_name=Xiaomi 15 Ultra
+
+# Camera
+persist.sys.miui.camera.quickcamera.supported=true
+persist.vendor.camera.IsStreetModeSupported=true
+persist.vendor.usb.camerahandle=true
+persist.vendor.vcb.ability=true
+persist.vendor.vcb.enable=false
+ro.miui.support.aon.facev2=1
+ro.miui.support.aon.flare=1
+ro.miui.support.aon.hand=1
+ro.miui.support.aon.qrcode=1
+ro.miui.support.light.fov=1
+ro.product.camera.livephoto.support=3
+ro.vendor.camera.interpolation.mialgo.support=true
+ro.vendor.dynamiccamera.ability_level=2
 
 # Display
+ro.vendor.display.hwc_set_backlight=1
 ro.vendor.touchfeature.type=183
+vendor.display.enable_cwb_notify_sensor=1
 
 # Displayfeature
 persist.vendor.dc_backlight.enable=false
@@ -15,6 +32,7 @@ ro.vendor.display.nature_mode.enable=true
 ro.vendor.display.standard_d75_enable=true
 ro.vendor.display.touch.idle.enable=true
 ro.vendor.display.type=oled
+ro.vendor.display.video_or_camera_fps.support=true
 ro.vendor.fps.switch.default=true
 ro.vendor.fps.switch.thermal=true
 ro.vendor.gcp.enable=1
@@ -30,14 +48,19 @@ sys.displayfeature.entry.enable=true
 vendor.wv.oemcrypto.debug.enable_prov40=true
 
 # Fingerprint
-persist.vendor.fingerprint.type=udfps_optical
-persist.vendor.fingerprint.sensor_location=722|2526|123
+persist.vendor.fingerprint.type=udfps
+persist.vendor.fingerprint.sensor_location=720|2502|147
 
 # Marketname
-ro.product.marketname=Xiaomi 14 Ultra
+ro.product.marketname=Xiaomi 15 Ultra
 
 # QTI
 ro.vendor.qti.va_odm.support=1
+
+# Sensors
+persist.vendor.sensor.vl53l8.debug=false
+ro.vendor.proxcal.factor=2.8
+ro.vendor.sensor.maxbrightness=5460
 
 # Vibrator
 ro.odm.mm.vibrator.device_type=agm
@@ -85,4 +108,4 @@ sys.haptic.zaxis_switch=9,2
 sys.rhythmic_mode_default_level=50
 
 # USB
-vendor.usb.product_string=Xiaomi 14 Ultra
+vendor.usb.product_string=Xiaomi 15 Ultra

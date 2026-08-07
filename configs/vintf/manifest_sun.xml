@@ -1,0 +1,13 @@
+<!--
+    Input:
+        device/qcom/sun/manifest_sun.xml
+        vendor/xiaomi/proprietary/slm/port/src/manifest_aidl.xml
+        vendor/xiaomi/proprietary/miwillp/port/src/manifest_aidl.xml
+        vendor/xiaomi/proprietary/minet/port/src/manifest_aidl.xml
+-->
+<manifest version="7.0" type="device" target-level="8">
+    <hal format="aidl">
+        <name>android.hardware.gatekeeper</name>
+        <fqname>IGatekeeper/default</fqname>
+    </hal>
+</manifest>

@@ -4,4 +4,4 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/aurora.mk
+    $(LOCAL_DIR)/xuanyuan.mk

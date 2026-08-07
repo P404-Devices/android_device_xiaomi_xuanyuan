@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/xiaomi/aurora
+DEVICE_PATH := device/xiaomi/xuanyuan
 
 # A/B
 AB_OTA_UPDATER := true
@@ -27,12 +27,13 @@ AB_OTA_PARTITIONS += \
 
 # Architecture
 TARGET_ARCH := arm64
-TARGET_ARCH_VARIANT := armv9-a
+TARGET_ARCH_VARIANT := armv8-a-branchprot
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := generic
-TARGET_CPU_VARIANT_RUNTIME := kryo300
+TARGET_CPU_VARIANT_RUNTIME := oryon
 
 # Audio
+AUDIO_USE_STUB_HAL := true
 AUDIO_FEATURE_ENABLED_DLKM := true
 AUDIO_FEATURE_ENABLED_PROXY_DEVICE := true
 AUDIO_FEATURE_ENABLED_DTS_EAGLE := false
@@ -60,10 +61,15 @@ BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 # Display
+SOONG_CONFIG_qtidisplay += composer_version
+SOONG_CONFIG_qtidisplay_composer_version := v3_3
 TARGET_SCREEN_DENSITY := 560
 
 # DTB
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+
+# Graphics
+$(call soong_config_set,libui,legacy_graphicbuffer_abi,true)
 
 # HIDL
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
@@ -71,8 +77,8 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 
-DEVICE_MANIFEST_SKUS := pineapple
-DEVICE_MANIFEST_PINEAPPLE_FILES := $(DEVICE_PATH)/configs/vintf/manifest_pineapple.xml
+DEVICE_MANIFEST_SKUS := sun
+DEVICE_MANIFEST_SUN_FILES := $(DEVICE_PATH)/configs/vintf/manifest_sun.xml
 
 # Init Boot
 BOARD_INIT_BOOT_HEADER_VERSION := 4
@@ -81,16 +87,19 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 # Kernel
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
+    androidboot.hypervisor.protected_vm.supported=true \
     androidboot.load_modules_parallel=true \
     androidboot.memcg=1 \
     androidboot.usbcontroller=a600000.dwc3 \
     androidboot.vendor.qspa=true \
     androidboot.console=0
 
+BOARD_BOOTCONFIG += androidboot.selinux=permissive
+
 BOARD_KERNEL_CMDLINE := \
-    bootinfo.fingerprint=$(AOSPA_VERSION) \
+    bootinfo.fingerprint=$(NEOTERIC_VERSION) \
     disable_dma32=on \
-    mtdoops.fingerprint=$(AOSPA_VERSION) \
+    mtdoops.fingerprint=$(NEOTERIC_VERSION) \
     video=vfb:640x400,bpp=32,memsize=3072000
 
 BOARD_KERNEL_BASE := 0x00000000
@@ -108,13 +117,13 @@ include $(DEVICE_PATH)/kernel/kernel-platform.mk
 # Lineage Health
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_ENABLED  := 0
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED  := 1
-TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH := /sys/class/qcom-battery/night_charging
+TARGET_HEALTH_CHARGING_CONTROL_CHARGING_PATH := /sys/class/xm_power/charger/smart_charge/smart_night
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
 
 # OTA
-TARGET_OTA_ASSERT_DEVICE := aurora
+TARGET_OTA_ASSERT_DEVICE := xuanyuan
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 262144
@@ -125,10 +134,10 @@ BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
 
-BOARD_SUPER_PARTITION_SIZE := 8321499136
+BOARD_SUPER_PARTITION_SIZE := 13421772800
 BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
 BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := odm product system system_dlkm system_ext vendor vendor_dlkm
-BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 8317304832
+BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 13417578496
 
 BOARD_PARTITION_LIST := $(call to-upper, $(BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST))
 $(foreach p, $(BOARD_PARTITION_LIST), $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE := erofs))
@@ -144,7 +153,7 @@ BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_USES_QCOM_HARDWARE := true
 
 # PowerShare
-TARGET_POWERSHARE_NODE := /sys/class/qcom-battery/reverse_chg_mode
+TARGET_POWERSHARE_NODE := /sys/class/xm_power/charger/wls_rev_charge/reverse_chg_mode
 
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/configs/props/odm.prop
@@ -212,4 +221,4 @@ WIFI_FEATURE_HOSTAPD_11AX := true
 WIFI_HIDL_FEATURE_AWARE := true
 
 # Include the proprietary files BoardConfig.
-include vendor/xiaomi/aurora/BoardConfigVendor.mk
+include vendor/xiaomi/xuanyuan/BoardConfigVendor.mk

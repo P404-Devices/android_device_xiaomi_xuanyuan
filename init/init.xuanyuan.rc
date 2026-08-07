@@ -20,11 +20,13 @@ on boot
     chmod 0666 /dev/stune/top-app/cgroup.procs
 
     chown system system /sys/class/power_supply/battery/input_suspend
-    chown system system /sys/class/qcom-battery/input_suspend
-    chown system system /sys/class/qcom-battery/night_charging
+    chown system system /sys/class/xm_power/charger/charge_interface/input_suspend
+    chown system system /sys/class/xm_power/charger/smart_charge/smart_night
+    chown system system /sys/class/xm_power/charger/wls_rev_charge/reverse_chg_mode
     chmod 0660 /sys/class/power_supply/battery/input_suspend
-    chmod 0660 /sys/class/qcom-battery/input_suspend
-    chmod 0660 /sys/class/qcom-battery/night_charging
+    chmod 0660 /sys/class/xm_power/charger/charge_interface/input_suspend
+    chmod 0660 /sys/class/xm_power/charger/smart_charge/smart_night
+    chmod 0660 /sys/class/xm_power/charger/wls_rev_charge/reverse_chg_mode
 
 # Migrate tasks again in case kernel threads are created during boot
 on property:sys.boot_completed=1

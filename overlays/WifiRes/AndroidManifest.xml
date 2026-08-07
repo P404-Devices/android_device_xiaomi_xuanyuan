@@ -5,7 +5,7 @@
 -->
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.wifi.resources.overlay.aurora">
+    package="com.android.wifi.resources.overlay.xuanyuan">
 
     <overlay
         android:isStatic="true"

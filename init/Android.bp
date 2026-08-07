@@ -11,8 +11,8 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "init.aurora.rc",
-    src: "init.aurora.rc",
+    name: "init.xuanyuan.rc",
+    src: "init.xuanyuan.rc",
     sub_dir: "init",
     vendor: true,
 }

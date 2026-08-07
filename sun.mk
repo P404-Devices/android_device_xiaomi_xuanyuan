@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/xiaomi/aurora
+DEVICE_PATH := device/xiaomi/xuanyuan
 
 # Configure core_64_bit.mk
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
@@ -28,7 +28,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 
 # Inherit from the proprietary files makefile.
-$(call inherit-product, vendor/xiaomi/aurora/aurora-vendor.mk)
+$(call inherit-product, vendor/xiaomi/xuanyuan/xuanyuan-vendor.mk)
 
 # Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-8192-dalvik-heap.mk)
@@ -68,47 +68,40 @@ SOONG_CONFIG_android_hardware_audio += \
 SOONG_CONFIG_android_hardware_audio_run_64bit := true
 
 PRODUCT_PACKAGES += \
-    android.hardware.audio@7.1-impl \
-    android.hardware.audio.effect@7.0-impl \
-    android.hardware.audio.service \
-    android.hardware.bluetooth.audio-impl \
-    android.hardware.soundtrigger@2.3-impl \
+    android.hardware.bluetooth.audio-impl
+
+PRODUCT_PACKAGES += \
     audioadsprpcd \
     audio.bluetooth.default \
-    audio.primary.pineapple \
     audio.r_submix.default \
     audio.usb.default \
-    audioadsprpcd \
-    libagm_compress_plugin \
-    libagm_mixer_plugin \
-    libagm_pcm_plugin \
-    libagmclient \
-    libaudiochargerlistener \
+    libaudiohalvendorextn \
     libaudioroute.vendor \
-    libbatterylistener \
-    libfmpal \
-    libhfp_pal \
-    libqcompostprocbundle \
-    libqcomvisualizer \
-    libqcomvoiceprocessing \
-    libsndcardparser \
     libtinycompress \
-    libvolumelistener \
     vendor.qti.hardware.pal@1.0.vendor
 
 PRODUCT_PACKAGES += \
-    android.hardware.audio.common-V1-ndk
+    android.hardware.audio.common-V1-ndk \
+    android.hardware.audio.common-V2-ndk \
+    android.hardware.audio.common-V3-ndk \
+    android.hardware.audio.core.sounddose-V1-ndk.vendor \
+    android.hardware.audio.effect-V3-ndk.vendor \
+    android.hardware.audio.core-V2-ndk.vendor \
+    android.hardware.soundtrigger3-V1-ndk.vendor \
+    vendor.qti.hardware.agm-V1-ndk \
+    vendor.qti.hardware.paleventnotifier-V2-ndk.vendor
 
-AUDIO_HAL_DIR := hardware/qcom-caf/sm8650/audio/primary-hal
+AUDIO_HAL_DIR := hardware/qcom-caf/sm8750/audio/primary-hal
 
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_pineapple/audio_policy_configuration.xml \
-    $(DEVICE_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_pineapple_qssi/audio_policy_configuration.xml \
     $(DEVICE_PATH)/configs/audio/bluetooth_qti_hearing_aid_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_qti_hearing_aid_audio_policy_configuration.xml
 
 PRODUCT_COPY_FILES += \
-    $(AUDIO_HAL_DIR)/configs/pineapple/mem_logger_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mem_logger_config.xml \
-    $(AUDIO_HAL_DIR)/configs/pineapple/microphone_characteristics.xml:$(TARGET_COPY_OUT_VENDOR)/etc/microphone_characteristics.xml
+    $(DEVICE_PATH)/configs/audio/audio_module_config_primary.xml:$(TARGET_COPY_OUT_ODM)/etc/audio/audio_module_config_primary.xml
+
+PRODUCT_COPY_FILES += \
+    $(AUDIO_HAL_DIR)/configs/sun/mem_logger_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mem_logger_config.xml \
+    $(AUDIO_HAL_DIR)/configs/sun/microphone_characteristics.xml:$(TARGET_COPY_OUT_VENDOR)/etc/microphone_characteristics.xml
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
@@ -130,10 +123,10 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-V1-ndk.vendor
 
 # Board
-TARGET_BOARD_PLATFORM := pineapple
+TARGET_BOARD_PLATFORM := sun
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := pineapple
+TARGET_BOOTLOADER_BOARD_NAME := sun
 TARGET_NO_BOOTLOADER := true
 
 # Camera
@@ -146,6 +139,7 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider-V1-ndk.vendor \
     android.hardware.camera.provider-V2-ndk.vendor \
     vendor.qti.hardware.camera.aon-V1-ndk.vendor \
+    vendor.qti.hardware.camera.aon-V2-ndk.vendor \
     vendor.qti.hardware.camera.offlinecamera-V1-ndk.vendor \
     vendor.qti.hardware.camera.offlinecamera-V2-ndk.vendor \
     vendor.qti.hardware.camera.postproc@1.0.vendor
@@ -218,6 +212,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.composer3-V1-ndk.vendor \
+    vendor.qti.hardware.display.composer3-V2-ndk.vendor \
+    vendor.qti.hardware.display.composer3-V3-ndk.vendor \
     vendor.qti.hardware.display.config-V1-ndk.vendor \
     vendor.qti.hardware.display.config-V2-ndk.vendor \
     vendor.qti.hardware.display.config-V3-ndk.vendor \
@@ -229,12 +225,14 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.config-V9-ndk.vendor \
     vendor.qti.hardware.display.config-V10-ndk.vendor \
     vendor.qti.hardware.display.config-V11-ndk.vendor \
+    vendor.qti.hardware.display.config-V12-ndk.vendor \
+    vendor.qti.hardware.display.config-V13-ndk.vendor \
     vendor.qti.hardware.display.demura-V1-ndk.vendor \
     vendor.qti.hardware.display.postproc-V1-ndk.vendor
 
 # Dolby
-PRODUCT_PACKAGES += \
-    XiaomiDolby
+#PRODUCT_PACKAGES += \
+#    XiaomiDolby
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -258,6 +256,7 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set,XIAOMI_BIOMETRICS_FINGERPRINT,USE_NEW_IMPL,true)
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint-service.xiaomi \
+    android.hardware.biometrics.fingerprint-V5-ndk.vendor \
     libudfpshandler
 
 PRODUCT_COPY_FILES += \
@@ -271,8 +270,13 @@ PRODUCT_PACKAGES += \
 # Graphics
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator-V1-ndk.vendor \
+    android.hardware.graphics.allocator-V2-ndk.vendor \
     android.hardware.graphics.common-V4-ndk.vendor \
+    android.hardware.graphics.common-V5-ndk.vendor \
+    android.hardware.graphics.common-V6-ndk.vendor \
     android.hardware.graphics.composer3-V2-ndk.vendor \
+    android.hardware.graphics.composer3-V3-ndk.vendor \
+    android.hardware.graphics.composer3-V4-ndk.vendor \
     android.hardware.graphics.composer@2.1.vendor \
     android.hardware.graphics.composer@2.2.vendor \
     android.hardware.graphics.composer@2.3.vendor
@@ -290,7 +294,9 @@ PRODUCT_COPY_FILES += \
 
 # GNSS
 PRODUCT_PACKAGES += \
-    android.hardware.gnss-V3-ndk.vendor
+    android.frameworks.location.altitude-V2-ndk.vendor \
+    android.hardware.gnss-V3-ndk.vendor \
+    android.hardware.gnss-V4-ndk.vendor
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.location.gps.xml
@@ -301,8 +307,13 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.qti_recovery
 
 PRODUCT_PACKAGES += \
+    android.hardware.health@1.0.vendor \
+    android.hardware.health@2.1.vendor
+
+PRODUCT_PACKAGES += \
     android.hardware.health-V1-ndk.vendor \
-    android.hardware.health-V2-ndk.vendor
+    android.hardware.health-V2-ndk.vendor \
+    android.hardware.health-V3-ndk.vendor
 
 # HIDL
 PRODUCT_PACKAGES += \
@@ -334,7 +345,7 @@ PRODUCT_PACKAGES += \
 # Init
 PRODUCT_PACKAGES += \
     fstab.qcom \
-    init.aurora.rc \
+    init.xuanyuan.rc \
     init.mi_udfps.rc \
     init.recovery.qcom.rc \
     init.target.rc \
@@ -391,6 +402,7 @@ PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
 PRODUCT_PACKAGES += \
     android.hardware.media.c2@1.2.vendor \
     libOmxCore \
+    libcodec2_aidl.vendor \
     libcodec2_hidl@1.0.vendor \
     libcodec2_hidl@1.1.vendor \
     libcodec2_hidl@1.2.vendor \
@@ -403,7 +415,9 @@ PRODUCT_PACKAGES += \
     libstagefrighthw
 
 PRODUCT_PACKAGES += \
-    android.hardware.media.bufferpool2-V1-ndk.vendor
+    android.hardware.media.bufferpool2-V1-ndk.vendor \
+    android.hardware.media.bufferpool2-V2-ndk.vendor \
+    android.hardware.media.c2-V1-ndk.vendor
 
 PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_audio.xml \
@@ -447,7 +461,7 @@ PRODUCT_COPY_FILES += \
 
 # Overlays
 PRODUCT_PACKAGES += \
-    CarrierConfig \
+    CarrierConfigOverlay \
     FrameworksRes \
     MiuiCameraOverlay \
     SettingsRes \
@@ -469,10 +483,14 @@ PRODUCT_PACKAGES += \
     android.hardware.power-service-qti
 
 PRODUCT_PACKAGES += \
-    android.hardware.power-V4-ndk.vendor
+    android.hardware.power@1.2.vendor
+
+PRODUCT_PACKAGES += \
+    android.hardware.power-V4-ndk.vendor \
+    android.hardware.power-V5-ndk.vendor
 
 PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/power/config/pineapple/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
+    vendor/qcom/opensource/power/config/sun/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
 
 # PowerShare
 PRODUCT_PACKAGES += \
@@ -552,17 +570,13 @@ PRODUCT_COPY_FILES += \
 # Shims
 PRODUCT_PACKAGES += \
     libaudioroute-v34 \
-    libbinder_shim.vendor \
-    libcodec2_shim \
-    libhidlbase_shim \
-    lib-mediac2 \
     libprocessgroup_shim \
     libstagefright_foundation-v33.vendor \
-    libui-v34
+    libprocessgroup.vendor
 
 # Shipping API level
-BOARD_SHIPPING_API_LEVEL := 34
-PRODUCT_SHIPPING_API_LEVEL := 34
+BOARD_SHIPPING_API_LEVEL := 202404
+PRODUCT_SHIPPING_API_LEVEL := 35
 
 # Telephony
 PRODUCT_PACKAGES += \
@@ -594,13 +608,13 @@ PRODUCT_PACKAGES += \
     vndservice \
     vndservicemanager
 
-# Vibrator
-PRODUCT_PACKAGES += \
-    vibratorfeature-wrapper
-
 # Verified boot
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml
+
+# Vibrator
+PRODUCT_PACKAGES += \
+    vibratorfeature-wrapper
 
 # WiFi
 PRODUCT_PACKAGES += \
@@ -615,7 +629,10 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     android.hardware.wifi-V1-ndk.vendor \
-    android.hardware.wifi.supplicant-V2-ndk.vendor
+    android.hardware.wifi-V2-ndk.vendor \
+    android.hardware.wifi.hostapd-V2-ndk.vendor \
+    android.hardware.wifi.supplicant-V2-ndk.vendor \
+    android.hardware.wifi.supplicant-V3-ndk.vendor
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.aware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.aware.xml \
@@ -626,12 +643,21 @@ PRODUCT_COPY_FILES += \
 # WiFi firmware symlinks
 PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink \
-    firmware_wlan_mac.bin_symlink \
-    firmware_WCNSS_qcom_cfg.ini_symlink
+    firmware_WCNSS_qcom_cfg.ini_symlink-kiwi_v2 \
+    firmware_WCNSS_qcom_cfg.ini_symlink-peach \
+    firmware_WCNSS_qcom_cfg.ini_symlink-peach_v2 \
+    firmware_WCNSS_qcom_cfg.ini_symlink-qca6750 \
+    firmware_WCNSS_qcom_cfg.ini_symlink-wcn7750 \
+    firmware_wlan_mac.bin_symlink-kiwi_v2 \
+    firmware_wlan_mac.bin_symlink-peach \
+    firmware_wlan_mac.bin_symlink-peach_v2 \
+    firmware_wlan_mac.bin_symlink-qca6750 \
+    firmware_wlan_mac.bin_symlink-wcn7750
 
 # WiFi Display
 PRODUCT_PACKAGES += \
     android.media.audio.common.types-V2-cpp \
     libdisplayconfig.system.qti \
+    qti-audio-types-aidl-V1-ndk.vendor \
     vendor.display.config@2.0 \
     vendor.qti.hardware.display.config-V5-ndk

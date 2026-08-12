@@ -20,6 +20,9 @@ ro.vendor.dynamiccamera.ability_level=2
 ro.vendor.display.hwc_set_backlight=1
 ro.vendor.touchfeature.type=183
 vendor.display.enable_cwb_notify_sensor=1
+vendor.display.force_lm_to_fb_config=1
+vendor.display.enable_spr=1
+vendor.display.enable_spr_bypass=1
 
 # Displayfeature
 persist.vendor.dc_backlight.enable=false

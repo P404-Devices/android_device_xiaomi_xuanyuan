@@ -94,8 +94,6 @@ BOARD_BOOTCONFIG := \
     androidboot.vendor.qspa=true \
     androidboot.console=0
 
-BOARD_BOOTCONFIG += androidboot.selinux=permissive
-
 BOARD_KERNEL_CMDLINE := \
     bootinfo.fingerprint=$(NEOTERIC_VERSION) \
     disable_dma32=on \

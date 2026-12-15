@@ -1,4 +1,4 @@
-# All unpinned blobs below are extracted from xuanyuan OS3.0.303.0.WOAEUXM
+# All unpinned blobs below are extracted from xuanyuan_global OS3.0.305.0.WOAMIXM
 
 # ACDB
 odm/etc/acdbdata/Mi/Mi_acdb_cal.acdb:odm/etc/acdbdata/Mi_acdb_cal.acdb
@@ -781,9 +781,14 @@ odm/etc/camera/xiaomi/ecoTrdCustomSwitch.json
 odm/etc/camera/xiaomi/frontbokehpreview.json
 odm/etc/camera/xiaomi/frontdualviewvideo.json
 odm/etc/camera/xiaomi/frontmagicwandvideo.json
+odm/etc/camera/xiaomi/frontofflinelivephoto.json
 odm/etc/camera/xiaomi/idcardsnapshot.json
 odm/etc/camera/xiaomi/longexposurepreview.json
 odm/etc/camera/xiaomi/manualpreview.json
+odm/etc/camera/xiaomi/masterlivephotovideo.json
+odm/etc/camera/xiaomi/offline4klivephoto.json
+odm/etc/camera/xiaomi/offline4klivephotocarpet.json
+odm/etc/camera/xiaomi/offlinelivephoto.json
 odm/etc/camera/xiaomi/preanchorallinonedualbokehsnapshot.json
 odm/etc/camera/xiaomi/preanchorallinonesatsnapshot.json
 odm/etc/camera/xiaomi/preanchormfnrsatsnapshot.json
@@ -852,6 +857,7 @@ odm/etc/camera/dualcam_caputre_h512w512_quan16.minn
 odm/etc/camera/dualcam_caputre_h768w1024_quan16.minn
 odm/etc/camera/eclipse.bin
 odm/etc/camera/facesr_ff_v6.0.16_qcom8750_rQsQ_hd@nb_hdRGB20241111lg0927yuvQnn2.24.15x64Q35.2bin_20241128.model
+odm/etc/camera/facesr_ff_v6.0.60_qcom8750_rQsQ_hd@nb_hd09210408LHNoiseQnn2.24.19Q35.3_fast_20260422.model
 odm/etc/camera/fluo.dlc
 odm/etc/camera/fs_detect_1st.dlc
 odm/etc/camera/fuai_82a15ef3_14438880906624631965_runnercache.bin
@@ -897,6 +903,7 @@ odm/etc/camera/model_ai_pp2pd2.minn
 odm/etc/camera/model_ai_pp2pd2_small.minn
 odm/etc/camera/model_ai_pp2pd4.minn
 odm/etc/camera/model_ai_pp2pd4_small.minn
+odm/etc/camera/o1_config_2.1.0_0.json
 odm/etc/camera/panshotgainmap.xml
 odm/etc/camera/protection_config.json
 odm/etc/camera/reduceframerate.json
@@ -940,6 +947,7 @@ odm/etc/vintf/manifest/vendor.qti.camera.provider.xml
 odm/etc/vintf/manifest/vendor.xiaomi.camera.aon-impl.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.aidl.intentaware-service.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.aidlbgservice-service.xml
+odm/etc/vintf/manifest/vendor.xiaomi.hardware.postprocservice-service.xml
 odm/firmware/stmvl53l8.bin
 odm/lib64/camera/aon_front_i_1.pb;SYMLINK=vendor/lib64/camera/aon_front_i_1.pb
 odm/lib64/camera/aon_rear_i_2.pb;SYMLINK=vendor/lib64/camera/aon_rear_i_2.pb
@@ -1081,6 +1089,7 @@ odm/lib64/camera/plugins/com.xiaomi.plugin.arcsoftPT.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.arcsoftSSSH.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.arcsoftTFPSN.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.arcsoftrawhdr.so
+odm/lib64/camera/plugins/com.xiaomi.plugin.arcsoftsr.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.arcsoftvideobokeh.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.beautydeformation.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.capbokeh.so
@@ -1093,6 +1102,7 @@ odm/lib64/camera/plugins/com.xiaomi.plugin.frontbokeh.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.gainmap.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.gainmapPostProc.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.heifedit.so
+odm/lib64/camera/plugins/com.xiaomi.plugin.highresenhance.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.jpegrAggr.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.losslessjpeg.so
 odm/lib64/camera/plugins/com.xiaomi.plugin.mialgoanchor.so
@@ -1468,6 +1478,7 @@ odm/lib64/libarc.ion.so
 odm/lib64/libarcsoft_astronomical_photography.so
 odm/lib64/libarcsoft_intelligent_focus.so
 odm/lib64/libarcsoft_pic_trace.so
+odm/lib64/libarcsoft_pristine_resolution.so
 odm/lib64/libarcsoft_qnnhtp.so
 odm/lib64/libarcsoft_raw_sr.so
 odm/lib64/libarcsoft_scbokeh_video.so
@@ -1525,6 +1536,7 @@ odm/lib64/libcom.xiaomi.sensorpolicy.so
 odm/lib64/libcom.xiaomi.signaltrigger.so
 odm/lib64/libcommonchiutils.so
 odm/lib64/libdeflicker.so
+odm/lib64/libdlrmsc.so
 odm/lib64/libdlrmsc_android15.so
 odm/lib64/libecdpreproc.so
 odm/lib64/libecoengine.so
@@ -1620,6 +1632,7 @@ odm/lib64/libopencv.so
 odm/lib64/libopencv3a.so
 odm/lib64/libopestriping.so
 odm/lib64/libportrait_repair_qnn.so
+odm/lib64/libportrait_repair_qnn_2e.so
 odm/lib64/libpostprocinfo.so
 odm/lib64/libproj_qmot_tracker.so
 odm/lib64/libproj_sot.so
@@ -1628,7 +1641,9 @@ odm/lib64/libqllengine.so
 odm/lib64/libqsegnet.so
 odm/lib64/libqshcamera.so
 odm/lib64/libremosaic_wrapper.so
+odm/lib64/libremosaic_wrapper_xtc.so
 odm/lib64/libremosaiclib.so
+odm/lib64/libremosaiclib_xtc.so
 odm/lib64/librfs_warp.so
 odm/lib64/libsfeShiftExtrapolation.so
 odm/lib64/libshadowhook.so
@@ -1652,6 +1667,8 @@ odm/lib64/vendor.xiaomi.hardware.aidlbgservice-V1-impl.so
 odm/lib64/vendor.xiaomi.hardware.aidlbgservice-V1-ndk.so
 odm/lib64/vendor.xiaomi.hardware.bgservice@1.0-impl.so
 odm/lib64/vendor.xiaomi.hardware.bgservice@1.0.so
+odm/lib64/vendor.xiaomi.hardware.postprocservice-V1-impl.so
+odm/lib64/vendor.xiaomi.hardware.postprocservice-V1-ndk.so
 odm/lib64/vl53l8.core.so
 odm/lib64/vl53l8.hal@1.0.so
 odm/lib64/vl53l8.hal@2.0.so
@@ -4070,6 +4087,7 @@ odm/etc/thermal-sphone.conf
 odm/etc/thermal-tgame.conf
 odm/etc/thermal-video.conf
 odm/etc/thermal-videochat.conf
+odm/etc/thermalbreakboostconfig.xml
 vendor/etc/thermal-engine.conf
 vendor/etc/thermal-map.conf
 vendor/etc/thermald-devices.conf
@@ -4511,14 +4529,18 @@ vendor/lib64/libdolbyproxyandroid.so
 
 # Media (Xiaomi)
 vendor/bin/hw/android.hardware.media.c2-mi-service
+vendor/etc/encoder16k_aihc.minn
 vendor/etc/init/android.hardware.media.c2-mi-service.rc
 vendor/etc/vintf/manifest/media_c2_mi.xml
+vendor/lib64/lib_decoder_aihc.so
+vendor/lib64/lib_encoder_aihc.so
 vendor/lib64/libcodec2_soft_aihc_dec.so
 vendor/lib64/libcodec2_soft_aihc_enc.so
 vendor/lib64/libcodec2_soft_common.so
 vendor/lib64/libcodec2_soft_mihc_dec.so
 vendor/lib64/libcodec2_soft_mihc_enc.so
 vendor/lib64/libcodec2_store_mi.so
+vendor/lib64/libnova.so
 
 # Memtrack
 vendor/bin/hw/vendor.qti.hardware.memtrack-service

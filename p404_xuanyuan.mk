@@ -4,15 +4,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit from the Neoteric configuration.
-$(call inherit-product, vendor/neoteric/target/product/neoteric-target.mk)
+# Inherit from the 404 configuration.
+$(call inherit-product, vendor/404/config/common.mk)
 
 # Inherit from xuanyuan device.
 $(call inherit-product, device/xiaomi/xuanyuan/sun.mk)
 
 # Device identifier
 PRODUCT_DEVICE := xuanyuan
-PRODUCT_NAME := xuanyuan
+PRODUCT_NAME := p404_xuanyuan
 PRODUCT_BRAND := Xiaomi
 PRODUCT_MODEL := 25010PN30G
 PRODUCT_MANUFACTURER := Xiaomi

@@ -4,4 +4,4 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/xuanyuan.mk
+    $(LOCAL_DIR)/p404_xuanyuan.mk

@@ -83,8 +83,6 @@ function blob_fixup() {
         vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy | \
         vendor/etc/seccomp_policy/gnss@2.0-edgnss-daemon.policy | \
         vendor/etc/seccomp_policy/gnss@2.0-xtra-daemon.policy | \
-        vendor/etc/seccomp_policy/qesdksec.policy | \
-        vendor/etc/seccomp_policy/qsap_qapeservice.policy | \
         vendor/etc/seccomp_policy/qsap_voiceui.policy | \
         vendor/etc/seccomp_policy/qti-systemd.policy | \
         vendor/etc/seccomp_policy/syshealthmon.policy)

@@ -1,4 +1,4 @@
-# All unpinned blobs below are extracted from xuanyuan_global OS3.0.305.0.WOAMIXM
+# All unpinned blobs below are extracted from xuanyuan_eea_global OS4.0.8.0.XOAEUXM
 
 # ACDB
 odm/etc/acdbdata/Mi/Mi_acdb_cal.acdb:odm/etc/acdbdata/Mi_acdb_cal.acdb
@@ -1674,7 +1674,6 @@ odm/lib64/vl53l8.hal@1.0.so
 odm/lib64/vl53l8.hal@2.0.so
 system_ext/lib64/vendor.qti.hardware.seccam@1.0.so
 vendor/bin/hw/android.hardware.camera.provider-V1-external-service
-vendor/data/model/seg_quantized.serialized.8750.pertensor_512_cls3r.bin
 vendor/etc/init/android.hardware.camera.provider-V1-external-service.rc
 vendor/etc/permissions/camera_extensions.xml
 vendor/etc/vintf/manifest/android.hardware.camera.provider.external.xml
@@ -1706,9 +1705,7 @@ vendor/lib64/libmialgo.so
 vendor/lib64/liboemaids_vendor.so
 vendor/lib64/libopencl_loader.so
 vendor/lib64/libopencv_core.so
-vendor/lib64/libopencv_core_se.so
 vendor/lib64/libopencv_imgproc.so
-vendor/lib64/libopencv_imgproc_se.so
 vendor/lib64/libpolygon.so
 vendor/lib64/libqdMetaData.so
 vendor/lib64/libqti_vndfwk_detect.so
@@ -2547,7 +2544,7 @@ system/lib64/libhidltransport.so
 system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so
 system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so
 system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so
-system_ext/lib64/libopencl-camera.so:system/lib64/libOpenCL.so;FIX_SONAME
+system_ext/lib64/libOpenCL_system.so:system/lib64/libOpenCL.so;FIX_SONAME
 system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so:system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so
 vendor/lib64/libcdsprpc.so:system/lib64/libcdsprpc.so
 vendor/lib64/libvmmem.so:system/lib64/libvmmem.so
@@ -2672,7 +2669,6 @@ vendor/etc/eva/facelandmark/weight_2.dat
 vendor/etc/eva/facelandmark/weight_3_1.dat
 vendor/etc/eva/facelandmark/weight_3_2.dat
 vendor/etc/eva/itof/tuning_params_sensor_type_1.json
-vendor/lib64/libSEGModel.so
 vendor/lib64/libeva_util.so
 vendor/lib64/libfastcvdsp_stub.so
 vendor/lib64/libfastcvopt.so
@@ -2762,16 +2758,6 @@ vendor/etc/display/formats.json
 vendor/etc/display/graphics_alignments.json
 vendor/etc/display/pipe_config_DPU11__.xml
 vendor/etc/display/sdm_display_resolution_extn.xml
-vendor/etc/display/sm8750_sr_1x_y1280x720.dlc
-vendor/etc/display/sm8750_sr_1x_y544x960.dlc
-vendor/etc/display/sm8750_sr_1x_y720x1280.dlc
-vendor/etc/display/sm8750_sr_1x_y960x544.dlc
-vendor/etc/display/sm8750_sr_2x_y1280x720.dlc
-vendor/etc/display/sm8750_sr_2x_y544x960.dlc
-vendor/etc/display/sm8750_sr_2x_y720x1280.dlc
-vendor/etc/display/sm8750_sr_2x_y960x544.dlc
-vendor/etc/display/sm8750_sr_3x_y384x640.dlc
-vendor/etc/display/sm8750_sr_3x_y640x384.dlc
 vendor/etc/display/ubwc_alignments.json
 vendor/etc/display/video_alignments.json
 vendor/etc/displayconfig/display_id_4630946916234099603.xml
@@ -2912,6 +2898,7 @@ odm/lib64/libcolortempmode.so
 odm/lib64/libdisplaycount.so
 odm/lib64/libdisplaylog.so
 odm/lib64/libdither.so
+odm/lib64/libdynamicelvss.so
 odm/lib64/libeyecare.so
 odm/lib64/libflatmode.so
 odm/lib64/libfpsmonitor.so
@@ -2949,6 +2936,8 @@ vendor/lib64/libhdrdynamicootf.so
 vendor/lib64/libhdrvivid.so
 
 # Display HWC
+odm/lib64/libframemasterintf.so
+odm/lib64/vendor.xiaomi.hardware.framemaster-V1-ndk.so
 vendor/bin/hw/vendor.qti.hardware.display.allocator-service
 vendor/bin/hw/vendor.qti.hardware.display.composer-service
 vendor/bin/hw/vendor.qti.hardware.display.demura-service
@@ -3132,7 +3121,6 @@ vendor/lib64/libloc_core.so
 vendor/lib64/libloc_eng_hub.so
 vendor/lib64/libloc_mq_client.so
 vendor/lib64/libloc_qwes_iface.so
-vendor/lib64/libloc_ril_client.so
 vendor/lib64/libloc_socket.so
 vendor/lib64/libloc_util.so
 vendor/lib64/liblocation_api.so
@@ -3391,7 +3379,7 @@ vendor/lib64/libqcodec2_videofrcfilter.so
 vendor/lib64/libresourcemanager.so
 vendor/lib64/libvideoservice_utils.so
 vendor/lib64/qti.video.utils.videobufferlayout.so
-vendor/lib64/vendor.xiaomi.hardware.videoservice-V7-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.videoservice-V11-ndk.so
 
 # Media (Dolby Vision)
 odm/etc/dolby/dax-default-spatializer.xml
@@ -3581,19 +3569,11 @@ vendor/etc/init/init.qti.qcv.rc
 odm/firmware/water_check.tflite
 
 # QESDK
-system_ext/app/FrameworksUtilsSysService/FrameworksUtilsSysService.apk
 system_ext/etc/vintf/manifest/vendor.qti.qesdsys.service.xml
 system_ext/lib64/libqesdk_ndk_platform.qti.so
 system_ext/lib64/vendor.qti.qesdhal@1.0.so
 system_ext/lib64/vendor.qti.qesdhal@1.1.so
 system_ext/lib64/vendor.qti.qesdhal@1.2.so
-vendor/bin/qesdk-manager
-vendor/bin/qesdk-secmanager
-vendor/etc/init/qesdk-manager.rc
-vendor/etc/init/qesdk-secmanager.rc
-vendor/etc/seccomp_policy/qesdk.policy
-vendor/etc/seccomp_policy/qesdksec.policy
-vendor/etc/vintf/manifest/qesdk-manager.xml
 vendor/lib64/libqesdk2_0.so
 vendor/lib64/libqesdk_manager.so
 vendor/lib64/libqesdoem_query_sys.so
@@ -3646,14 +3626,11 @@ vendor/lib64/libxiaomi_qmi.so
 
 # QSAP
 vendor/bin/qsap_dcfd
-vendor/bin/qsap_qapeservice
 vendor/bin/qsap_sensors
 vendor/etc/init/dcfd.rc
 vendor/etc/init/vendor.qsap.location.rc
-vendor/etc/init/vendor.qsap.qapeservice.rc
 vendor/etc/init/vendor.qsap.sensors.rc
 vendor/etc/seccomp_policy/qsap_dcfd.policy
-vendor/etc/seccomp_policy/qsap_qapeservice.policy
 vendor/etc/seccomp_policy/qsap_sensors.policy
 vendor/etc/seccomp_policy/qsap_voiceui.policy
 vendor/lib64/libDcfHalFramework.so
@@ -4087,7 +4064,6 @@ odm/etc/thermal-sphone.conf
 odm/etc/thermal-tgame.conf
 odm/etc/thermal-video.conf
 odm/etc/thermal-videochat.conf
-odm/etc/thermalbreakboostconfig.xml
 vendor/etc/thermal-engine.conf
 vendor/etc/thermal-map.conf
 vendor/etc/thermald-devices.conf
